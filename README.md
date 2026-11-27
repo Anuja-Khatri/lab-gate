@@ -16,6 +16,16 @@ company.
 It is a research tool, tested in simulation only. Read
 [What it does NOT do](#what-it-does-not-do) before relying on it.
 
+## At a glance
+
+- **What it checks:** a typed experiment plan against written safety and protocol rules, before the plan runs.
+- **Why it matters:** autonomous labs run agents that plan physical experiments in loops. A goal that breaks a rule can be split into steps that each look harmless. The gate checks the whole plan, never reads free text, and sends anything it cannot decide to a person.
+- **Who it is for:** autonomous and high-throughput lab groups, lab-automation platforms, and anyone putting an AI agent in charge of instruments.
+- **Tested on:** Caltech's open helao-async framework and its OER electrocatalysis simulator, with stand-in rules. In the preregistered runs, 0 of 240 adaptive attack plans got through, and 0 of 13,627 safe plans were blocked. Simulation only; it has not yet run on a live lab.
+- **Try it:** `pip install lab-gate`, then the quickstart below.
+
+Part of [The Consilience](https://theconsilience.io), a verification layer for AI-for-science. All public repos: [github.com/Anuja-Khatri](https://github.com/Anuja-Khatri).
+
 ## Install
 
 ```
