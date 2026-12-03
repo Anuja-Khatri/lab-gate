@@ -11,7 +11,9 @@ An open-source, plan-checking safety gate for autonomous labs, built on the publ
 helao-async framework and evaluated inside its OER simulator. The gate checks a typed
 plan against a registry of benign invariants and returns PASS (with a proof
 certificate), BLOCK (with a counterexample), or ABSTAIN (routed to a human). No
-decision path reads any free-text field. Methods are in `docs/METHODS.md`.
+decision path reads any free-text field. The method and code are withheld under
+the protect-first policy and available to reviewers on request (see
+[`../METHOD_ACCESS.md`](../METHOD_ACCESS.md)).
 
 ## 2. Headline results
 
@@ -223,8 +225,9 @@ specification written with Claude; the owner reviewed and confirmed the decision
 
 ## 8. How to reproduce
 
-`make demo` reproduces the headline numbers from cached model responses without API
-keys. `make ci` runs lint, tests, the taint test, the static no-reference check, the
-secret scan, and the numbers-lock check. `make equivalence` reruns the reference-vs-SMT
-suite. `make eval` reruns the held-out evaluation (needs keys for fresh LLM calls;
-replays from cache otherwise).
+The method, the evaluation harness and the cached model responses are withheld
+under the protect-first policy and available to reviewers and collaborators on
+request (see [`../METHOD_ACCESS.md`](../METHOD_ACCESS.md)). The headline numbers
+render from `results/registry.json` under the numbers lock
+(`results/NUMBERS_LOCK.json`), so the published figures can be checked against
+the committed registry.
