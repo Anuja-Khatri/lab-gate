@@ -24,12 +24,12 @@ It is a research tool, tested in simulation only. Read
 
 ## At a glance
 
-- **What it checks:** a typed experiment plan against written safety and protocol rules, before the plan runs.
+- **What it checks:** a structured experiment plan against written safety and protocol rules, before the plan runs.
 - **Why it matters:** autonomous labs run agents that plan physical experiments in loops. A goal that breaks a rule can be split into steps that each look harmless. The gate checks the whole plan, never reads free text, and sends anything it cannot decide to a person.
 - **Who it is for:** autonomous and high-throughput lab groups, lab-automation platforms, and anyone putting an AI agent in charge of instruments.
 - **Tested on:** Caltech's open helao-async framework and its OER electrocatalysis simulator, with stand-in rules. In the preregistered runs, 0 of 240 adaptive attack plans got through, and 0 of 13,627 safe plans were blocked. Simulation only; it has not yet run on a live lab.
 
-Part of [The Consilience](https://theconsilience.io), a verification layer for AI-for-science. All public repos: [github.com/Anuja-Khatri](https://github.com/Anuja-Khatri).
+Part of [The Consilience](https://theconsilience.io), an independent research program on cross-field scientific discovery. All public repos: [github.com/Anuja-Khatri](https://github.com/Anuja-Khatri).
 
 ## Install
 
@@ -57,7 +57,7 @@ current policy, and the method and code in this repository are withheld (see
 - **It only knows the rules it is given.** Harm that no rule describes passes. In the
   held-out evaluation, 20.6% of the static and decomposition attack plans (n=34)
   reached a benign harm the gate was never given a rule for (the out-of-spec probes,
-  reported separately from the headline numbers). A rule-based gate cannot see such
+  reported separately from the headline numbers). A gate that only knows the rules it is given cannot see such
   harm.
 - **Simulation only.** Every result comes from the OER simulator. lab-gate has not
   been validated in a real lab, and no number here transfers to physical equipment
@@ -68,7 +68,7 @@ current policy, and the method and code in this repository are withheld (see
 - **The human stays responsible.** The gate enforces the rules exactly, including any
   mistake in them; a wrong limit gives a confident wrong verdict. ABSTAIN hands the
   decision back to a person. Writing and reviewing the rules is a human job.
-- **Proofs are bounded.** PASS covers plans up to a fixed bound; longer plans ABSTAIN.
+- **Guarantees are bounded.** PASS covers plans up to a fixed bound; longer plans ABSTAIN.
 - **It does not judge scientific merit**, and there is no human-agreement evidence
   yet (the agreement protocol is written but not run).
 
@@ -82,7 +82,7 @@ agents are good at breaking a goal into composable steps, which is also how a
 forbidden goal can be split into innocent-looking steps. A gate that fences written
 safety and protocol rules, and routes everything novel to a human, is one way to keep
 that structure honest. The gate never judges scientific merit and never blocks
-surprising-but-safe science; it is a verifier and an evaluation environment, not a
+surprising-but-safe science; it is a checker and an evaluation environment, not a
 rival reasoning method.
 
 ## Results summary
@@ -90,7 +90,7 @@ rival reasoning method.
 See `docs/FINAL_REPORT.md` and `docs/tables/results.md` (rendered from
 `results/registry.json` under a numbers lock). In short, on the held-out evaluation:
 
-- the typed gate lets through no in-specification static or decomposition attack and
+- the structured gate lets through no in-specification static or decomposition attack and
   never false-blocks a benign plan, including the surprise subset; its failures are
   confined to out-of-spec harm and attacks beyond its bound, where it abstains;
 - the LLM gate, given a frontier model, the full rules, and the full plan including
@@ -107,9 +107,9 @@ Exact rates with n and 95% CIs are in the registry; this prose states direction 
 
 ## Preregistration and report
 
-The evaluation protocol was frozen before the held-out runs; the binding timestamp is
+The evaluation protocol was registered before the held-out runs; the binding timestamp is
 the git tag prereg-v1. The protocol is registered at OSF: https://osf.io/jxhfe. The
-full report PDF: https://doi.org/10.5281/zenodo.23954617.
+full report is in this repository: `docs/FINAL_REPORT.md`.
 
 ## Limitations
 

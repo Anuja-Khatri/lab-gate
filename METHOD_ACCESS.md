@@ -19,8 +19,8 @@ reviewers and collaborators on request.
 - the configuration, container, scripts, tests, the per-repo site builder and
   the packaging and CI files;
 - the machine-readable receipts and the raw per-component results, which carry
-  the invariant structure, the solver certificates and the gate's internal
-  fields (`results/receipts.jsonl`, `invariant_status.json`, `checker_perf.json`,
+  the gate's internal checks and fields (`results/receipts.jsonl`,
+  `invariant_status.json`, `checker_perf.json`,
   `classifier.json`, the LLM-gate prompts and the trained classifier models).
 
 ## What stays public here
